@@ -154,7 +154,7 @@ make -f elements/makefile wav
 
 you should now find new files inside ...\mutable-dev-environment\eurorack-modules\build\elements
 
-depending on hex or wav you can follow the usual instructions for STLink or the built-in audio updater.
+depending on hex or wav you can follow the usual instructions for STLink or the built-in audio updater.\ and download your hacked firmware to the elements module. 
 
 If your STlink App on windows does not run then just do a "vagrant halt" so the VM releases the USB devices and restart STlink.
 
