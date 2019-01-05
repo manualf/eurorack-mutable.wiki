@@ -74,7 +74,7 @@ change:
 
 add the 10 to the number of samples you added (we call the total number of samples x to make it a bit easier for me ^^) and enter that number where the "10" stands or if you now have 20 samples inside the folder including the noise sample then just put a 20 there:
 
-"for i in xrange(1, (x)):"
+"for i in xrange(1, x):"
 
 So for my example with 20 files in the folder it will be:
 
