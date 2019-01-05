@@ -69,9 +69,13 @@ Also for the compiler part the exciter.cc file should know what it has to do wit
 go to ...\mutable-dev-environment\eurorack-modules\elements\resources open the "samples.py" file with a text editor.
 
 change: 
+
 "for i in xrange(1, 10):"
+
 add the 10 to the number of samples you added (we call the total number of samples x to make it a bit easier for me ^^) and enter that number where the "10" stands or if you now have 20 samples inside the folder including the noise sample then just put a 20 there:
+
 "for i in xrange(1, (x+10)):"
+
 "for i in xrange(1, 20):"
 
 
@@ -80,9 +84,11 @@ add the 10 to the number of samples you added (we call the total number of sampl
 Go to the folder ...\mutable-dev-environment\eurorack-modules\elements\dsp open the file exciter.cc.
 
 change:
+
 float index = (1.0f - parameter_) * 8.0f;
 
 to the number of samples inside the folder -2 so in my example with 20 files it would be a 18.0f now:
+
 float index = (1.0f - parameter_) * 18.0f;
 
 then change:  
@@ -92,6 +98,7 @@ MAKE_INTEGRAL_FRACTIONAL(index);
     index_integral = 7;
     index_fractional = 1.0f;
   }
+
 for the example with 20 files I changed it to 18 and 17 so x-2 and x-3:
 
   MAKE_INTEGRAL_FRACTIONAL(index);
@@ -101,6 +108,7 @@ for the example with 20 files I changed it to 18 and 17 so x-2 and x-3:
   }
 
 Save the files!
+
 You now told the python script how many files to process for the resources file.
 You told the compiler to use those samples on the exciter Mallet knob.
 
