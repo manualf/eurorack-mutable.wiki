@@ -76,6 +76,8 @@ add the 10 to the number of samples you added (we call the total number of sampl
 
 "for i in xrange(1, (x+10)):"
 
+So for my example with 20 files in the folder it will be:
+
 "for i in xrange(1, 20):"
 
 
