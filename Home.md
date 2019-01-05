@@ -126,14 +126,22 @@ You should now find a new resources.cc file inside the elements folder.
 
 5.
 
-Compile the bootloader and Firmware:
+Compile the bootloader and Firmware (if you already have a bootloader compiled inside the build folder then you can skip step a but step b will fail if no bootloader can be found, more detail about those commands can be found at https://github.com/pichenettes/mutable-dev-environment):
+
 a:
+
 make -f elements/bootloader/makefile hex
+
 b:
+
 Hex:
+
 make -f elements/makefile
+
 or a WAV file if you prefer the built-in audio updater:
+
 make -f elements/makefile wav
+
 
 you should now find new files inside ...\mutable-dev-environment\eurorack-modules\build\elements
 
