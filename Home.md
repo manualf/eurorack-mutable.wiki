@@ -123,12 +123,11 @@ Go to ...\mutable-dev-environment\eurorack-modules\elements and delete the file 
 And clean the build folder ...\mutable-dev-environment\eurorack-modules\build for the next build to happen.
 
 4.
+Inside the Vagrant VM:
 
-Build the resources file with : touch elements/resources/resources.py && make -f elements/m
-akefile resources
+Build the resources file with: touch elements/resources/resources.py && make -f elements/makefile resources
  
-(vagrant@vagrant-ubuntu-trusty-64:/vagrant/eurorack-modules$ touch elements/resources/resources.py && make -f elements/m
-akefile resources)
+(vagrant@vagrant-ubuntu-trusty-64:/vagrant/eurorack-modules$ touch elements/resources/resources.py && make -f elements/makefile resources)
 
 Wait for the build to complete...
 
