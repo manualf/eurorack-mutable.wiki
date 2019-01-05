@@ -59,11 +59,11 @@ This is a pretty easy task but will take some time the first time as the env nee
 To prepare your samples use some editor like audacity and drag n drop all samples from the folder ...\mutable-dev-environment\eurorack-modules\elements\samples
 Now you can replace those samples or add new samples if you stick to the naming convention and then just export all the new or edited samples back to the folder.
 As explained the order of the filenames will be responsible for the mixing you can only mix the ones next to each other together.
-If you replace the existing files then please skip to step 3 now.
+If you replace the existing files and dont add more samples then please skip to step 3 now.
 
 2. a:
 
-If you "add" more files you will have to tell a python script what you want to do with the extra files.
+If you "add" more sample files you will have to tell a python script what you want to do with the extra files.
 Also for the compiler part the exciter.cc file should know what it has to do with the knob and the samples.
 
 go to ...\mutable-dev-environment\eurorack-modules\elements\resources open the "samples.py" file with a text editor.
