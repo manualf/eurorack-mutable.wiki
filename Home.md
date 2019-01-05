@@ -11,7 +11,7 @@ A few things we should keep in mind:
 
 *  A:
 
-We willbuild one file from all samples and the samples will be then selectable from the Mallet knob.
+We will build one file from all samples and the samples will be then selectable from the Mallet knob.
 If two samples are next to each other they can be mixed together!
 That means think about what samples you want to mix together later and what would sound nice to you and then rename the samples in the order you wish.
 
