@@ -101,7 +101,7 @@ MAKE_INTEGRAL_FRACTIONAL(index);
     index_fractional = 1.0f;
   }
 
-for the example with 20 files I changed it to 18 and 17 so x-2 and x-3:
+for the example with 20 files I changed the 8 to 18 and the 7 to 17 so x-2 and x-3:
 
   MAKE_INTEGRAL_FRACTIONAL(index);
   if (index_integral == 18) {
