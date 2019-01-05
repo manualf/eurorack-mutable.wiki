@@ -8,45 +8,65 @@ Then we just build the hex or wav file and download it to the module.
 I suggest to first try to just do a replace and if that works fine then add more samples.
 
 A few things we should keep in mind:
-A:
-We will buld one file from all samples and the samples will be then selectable from the Mallet knob.
+
+*  A:
+
+We willbuild one file from all samples and the samples will be then selectable from the Mallet knob.
 If two samples are next to each other they can be mixed together!
 That means think about what samples you want to mix together later and what would sound nice to you and then rename the samples in the order you wish.
-B:
+
+* B:
+
 We are writing to the internal flash so we have limited space there.
 Use small/basic samples if you want to have alot of them. 
 But large samples will work too its best to experiment around a bit.
-C:
+
+* C:
+
 The knob is pretty small that means dialing in the samples is pretty painful if you use alot of them.
 Dont use to many samples or use the CV in with a attenuater knob or something like that maybe put a larger knob on the Mallet :P.
 
 Things needed:
 
+1. 
+
 Vagrant Environment:
 https://github.com/pichenettes/mutable-dev-environment
 
+2. 
+
 Elements Module (or you can run the test scripts and create wav files to preview your changes).
 
-Wav Samples in 16 bit 44khz mono.
-Wav Editor.
-I used Audacity for this task.
+3. 
 
+Wav Samples in 16 bit 44khz mono.
+
+   (I used Audacity for this task.)
+
+4. 
 STLinkV2 or similar debugger/programmer.
 Alternatively you can compile a wav file and download the firmware via Audio.
 
-1.As first step you should get your Vagrant env up and running as explained on https://github.com/pichenettes/mutable-dev-environment if not already done and make sure it works as expected and you can compile.
+Lets begin:
+
+1.
+
+As first step you should get your Vagrant env up and running as explained on https://github.com/pichenettes/mutable-dev-environment if not already done and make sure it works as expected and you can compile.
 This is a pretty easy task but will take some time the first time as the env needs to be built and you clone the files etc. 
 
-2.To prepare your samples use some editor like audacity and drag n drop all samples from the folder ...\mutable-dev-environment\eurorack-modules\elements\samples
+2.
+
+To prepare your samples use some editor like audacity and drag n drop all samples from the folder ...\mutable-dev-environment\eurorack-modules\elements\samples
 Now you can replace those samples or add new samples if you stick to the naming convention and then just export all the new or edited samples back to the folder.
 As explained the order of the filenames will be responsible for the mixing you can only mix the ones next to each other together.
 If you replace the existing files then please skip to step 3 now.
 
-2.a:
+2. a:
+
 If you "add" more files you will have to tell a python script what you want to do with the extra files.
 Also for the compiler part the exciter.cc file should know what it has to do with the knob and the samples.
 
-got to ...\mutable-dev-environment\eurorack-modules\elements\resources open the "samples.py" file with a text editor.
+go to ...\mutable-dev-environment\eurorack-modules\elements\resources open the "samples.py" file with a text editor.
 
 change: 
 "for i in xrange(1, 10):"
@@ -55,7 +75,8 @@ add the 10 to the number of samples you added (we call the total number of sampl
 "for i in xrange(1, 20):"
 
 
-2.b:
+2. b:
+
 Go to the folder ...\mutable-dev-environment\eurorack-modules\elements\dsp open the file exciter.cc.
 
 change:
@@ -83,13 +104,17 @@ Save the files!
 You now told the python script how many files to process for the resources file.
 You told the compiler to use those samples on the exciter Mallet knob.
 
-3.When your samples are ready inside the Samples folder its time to start up the Vagrant image with "vagrant up" if not already running and do the "vagrant ssh" to logon.
+3.
+
+When your samples are ready inside the Samples folder its time to start up the Vagrant image with "vagrant up" if not already running and do the "vagrant ssh" to logon.
 
 Make sure the old resources file and the old hex files are deleted in case you have already built some otherwise you will get an error at the next step.
 Go to ...\mutable-dev-environment\eurorack-modules\elements and delete the file resources.cc.
 And clean the build folder ...\mutable-dev-environment\eurorack-modules\build for the next build to happen.
 
-4.Build the resources file with : touch elements/resources/resources.py && make -f elements/m
+4.
+
+Build the resources file with : touch elements/resources/resources.py && make -f elements/m
 akefile resources
  
 (vagrant@vagrant-ubuntu-trusty-64:/vagrant/eurorack-modules$ touch elements/resources/resources.py && make -f elements/m
@@ -99,7 +124,9 @@ Wait for the build to complete...
 
 You should now find a new resources.cc file inside the elements folder.
 
-5.Compile the bootloader and Firmware:
+5.
+
+Compile the bootloader and Firmware:
 a:
 make -f clouds/bootloader/makefile hex
 b:
