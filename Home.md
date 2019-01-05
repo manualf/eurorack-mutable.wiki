@@ -89,7 +89,7 @@ change:
 
 float index = (1.0f - parameter_) * 8.0f;
 
-to the number of samples inside the folder -2 so in my example with 20 files it would be a 18.0f now:
+Here we need X-2 so in my example with 20 files it would be a 18.0f now:
 
 float index = (1.0f - parameter_) * 18.0f;
 
