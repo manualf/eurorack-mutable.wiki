@@ -128,7 +128,7 @@ You should now find a new resources.cc file inside the elements folder.
 
 Compile the bootloader and Firmware:
 a:
-make -f clouds/bootloader/makefile hex
+make -f elements/bootloader/makefile hex
 b:
 Hex:
 make -f elements/makefile
